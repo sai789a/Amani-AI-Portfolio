@@ -1,0 +1,720 @@
+
+{
+    "personal_information": {
+        "name": "Sai Kumar Naik Dungavath",
+        "location": "Bangalore, India",
+        "target_role": "AI Automation and Agentic AI Engineer",
+        "professional_summary": "Engineering graduate with professional experience in financial operations and research, transitioning into AI automation and agentic AI development. Hands-on experience in building intelligent workflows, LLM-powered applications, business validation systems, REST API integrations and document-based AI assistants.",
+        "career_objective": "Develop reliable and scalable AI automation solutions that solve real-world business problems."
+    },
+    "technical_skills": {
+        "programming": [
+            "Python",
+            "SQL - foundational knowledge",
+            "JavaScript",
+            "HTML",
+            "CSS"
+        ],
+        "artificial_intelligence": [
+            "Prompt Engineering",
+            "LLM Integration",
+            "Agentic AI",
+            "Retrieval Augmented Generation",
+            "Vector Embeddings",
+            "Cosine Similarity",
+            "Structured Outputs",
+            "Conversation Memory",
+            "Tool Calling",
+            "Token Cost Optimization",
+            "Hallucination Mitigation"
+        ],
+        "automation": [
+            "n8n",
+            "Power Automate",
+            "Power Apps",
+            "Workflow Automation",
+            "Conditional Routing",
+            "Business Process Automation",
+            "Error Handling",
+            "Webhooks"
+        ],
+        "backend": [
+            "FastAPI",
+            "REST APIs",
+            "JSON",
+            "Session Management",
+            "API Integration",
+            "Request Validation"
+        ],
+        "databases": [
+            "ChromaDB",
+            "n8n Data Tables",
+            "SharePoint Lists",
+            "Google Sheets"
+        ],
+        "tools": [
+            "Git",
+            "GitHub",
+            "VS Code",
+            "Swagger UI",
+            "Gemini API",
+            "GitHub Pages"
+        ]
+    },
+    "projects": [
+        {
+            "name": "FlowSentinel AI",
+            "category": "Agentic AI and Workflow Observability",
+            "project_type": "Independent Portfolio Project",
+            "description": "FlowSentinel AI is an intelligent workflow monitoring and incident detection system that identifies both technical failures and silent business failures. It independently validates business outcomes, uses AI to investigate incidents, generates structured diagnostic reports and sends automated notifications.",
+            "business_problem": {
+                "problem": "Traditional automation monitoring systems often depend on execution status to identify failures. A workflow may report successful execution even when business records are missing or incorrectly processed.",
+                "example": "A lead processing workflow receives 10 customer leads but processes only 6. The automation platform reports success, although 4 leads were lost.",
+                "business_risk": "Unnoticed data loss, missed customer opportunities, incorrect reporting and operational inefficiency."
+            },
+            "solution": "FlowSentinel introduces an independent business validation layer that compares expected and actual outputs. When a discrepancy is detected, an AI-powered diagnostic pipeline analyzes the available evidence and generates an incident report.",
+            "technologies": [
+                "n8n",
+                "Gemini API",
+                "JavaScript",
+                "HTML",
+                "CSS",
+                "REST APIs",
+                "Webhooks",
+                "n8n Data Tables",
+                "Gmail",
+                "GitHub Pages"
+            ],
+            "architecture": {
+                "overview": "Business Workflow -> Monitoring Webhook -> Business Validation -> Incident Detection -> AI Diagnosis -> Structured Report -> Incident Storage -> Email Alert -> Monitoring Dashboard",
+                "components": [
+                    {
+                        "step": 1,
+                        "component": "Business Workflow",
+                        "implementation": "A demo lead processing workflow generates execution information, including expected output, actual output, execution status and execution ID.",
+                        "purpose": "Provide measurable business execution data."
+                    },
+                    {
+                        "step": 2,
+                        "component": "Monitoring Webhook",
+                        "implementation": "An n8n POST webhook receives execution information in JSON format.",
+                        "purpose": "Allow external workflows to send monitoring events."
+                    },
+                    {
+                        "step": 3,
+                        "component": "Business Validation Engine",
+                        "implementation": "JavaScript-based deterministic logic compares expected output with actual output and evaluates execution status.",
+                        "purpose": "Detect business failures independently of technical execution status."
+                    },
+                    {
+                        "step": 4,
+                        "component": "Execution Storage",
+                        "implementation": "Execution information is stored in n8n Data Tables.",
+                        "purpose": "Maintain execution history for monitoring and reporting."
+                    },
+                    {
+                        "step": 5,
+                        "component": "Conditional Incident Routing",
+                        "implementation": "An IF node determines whether an execution requires incident investigation.",
+                        "purpose": "Avoid unnecessary LLM calls for healthy executions."
+                    },
+                    {
+                        "step": 6,
+                        "component": "AI Diagnostic Agent",
+                        "implementation": "A Gemini-powered AI Agent analyzes incident evidence with diagnostic guidance and an available code tool.",
+                        "purpose": "Identify suspected causes and recommend investigation steps."
+                    },
+                    {
+                        "step": 7,
+                        "component": "Structured Report Generation",
+                        "implementation": "A Basic LLM Chain and Structured Output Parser convert diagnostic information into a consistent incident report.",
+                        "purpose": "Produce predictable machine-readable outputs."
+                    },
+                    {
+                        "step": 8,
+                        "component": "Fallback Mechanism",
+                        "implementation": "Rule-based incident reporting is used when the AI diagnostic pipeline fails.",
+                        "purpose": "Maintain incident reporting during LLM errors or API rate limits."
+                    },
+                    {
+                        "step": 9,
+                        "component": "Report Normalization and Storage",
+                        "implementation": "Incident reports are normalized and stored in an incident data table.",
+                        "purpose": "Maintain consistent incident records."
+                    },
+                    {
+                        "step": 10,
+                        "component": "Automated Notifications",
+                        "implementation": "Gmail integration sends incident alerts when notification conditions are satisfied.",
+                        "purpose": "Inform relevant users about detected failures."
+                    },
+                    {
+                        "step": 11,
+                        "component": "Dashboard API",
+                        "implementation": "A separate GET webhook retrieves execution and incident records and calculates operational metrics.",
+                        "purpose": "Expose monitoring information to the frontend."
+                    },
+                    {
+                        "step": 12,
+                        "component": "Monitoring Dashboard",
+                        "implementation": "An HTML, CSS and JavaScript dashboard displays execution health, incident history, business success rates and throughput.",
+                        "purpose": "Provide centralized visibility into workflow reliability."
+                    }
+                ]
+            },
+            "key_features": [
+                "Silent business failure detection",
+                "Technical failure detection",
+                "Independent business validation",
+                "AI-powered incident diagnosis",
+                "Suspected root cause identification",
+                "Severity classification",
+                "Structured incident reporting",
+                "Rule-based fallback",
+                "Automated Gmail alerts",
+                "Execution and incident history",
+                "Operational monitoring dashboard",
+                "Conditional LLM execution"
+            ],
+            "sample_incident": {
+                "workflow_name": "Demo Lead Processor",
+                "execution_status": "success",
+                "expected_output": 10,
+                "actual_output": 6,
+                "missing_records": 4,
+                "incident_type": "silent_business_failure",
+                "severity": "Medium",
+                "suspected_root_causes": [
+                    "Incorrect filtering logic",
+                    "Input data quality issues",
+                    "Incorrect field mapping or transformation"
+                ],
+                "recommended_actions": [
+                    "Compare input and output records.",
+                    "Inspect workflow filtering conditions.",
+                    "Validate field mapping.",
+                    "Identify missing records before reprocessing."
+                ]
+            },
+            "challenges_and_solutions": [
+                {
+                    "challenge": "Technical success does not guarantee business success.",
+                    "solution": "Implemented deterministic expected-versus-actual output validation."
+                },
+                {
+                    "challenge": "LLM responses may be inconsistent.",
+                    "solution": "Implemented structured output parsing and report normalization."
+                },
+                {
+                    "challenge": "Gemini API errors and rate limits may interrupt incident diagnosis.",
+                    "solution": "Implemented a rule-based fallback reporting mechanism."
+                },
+                {
+                    "challenge": "Unnecessary LLM calls increase operational cost.",
+                    "solution": "Used conditional routing so that healthy executions do not require AI diagnosis."
+                },
+                {
+                    "challenge": "Execution information needs to be accessible through a dashboard.",
+                    "solution": "Built a separate dashboard API and connected it to a JavaScript frontend."
+                }
+            ],
+            "testing_results": {
+                "environment": "Controlled prototype testing",
+                "total_executions": 5,
+                "healthy_executions": 3,
+                "failed_business_executions": 2,
+                "expected_records": 50,
+                "actual_records": 42,
+                "missing_records": 8,
+                "business_success_rate_percent": 60,
+                "business_throughput_percent": 84,
+                "historical_incidents": 6,
+                "alerts_marked_sent": 6,
+                "email_notification_test": "Passed",
+                "dashboard_api_test": "Passed",
+                "local_dashboard_integration": "Passed",
+                "note": "Historical incidents include earlier tests outside the current execution dataset. These are prototype testing metrics, not production performance metrics."
+            },
+            "design_decisions": [
+                {
+                    "question": "Why use deterministic validation instead of AI for failure detection?",
+                    "answer": "Expected and actual output comparisons require predictable and accurate business rules. AI is used for investigation and explanation rather than numerical validation."
+                },
+                {
+                    "question": "Why use an AI Agent?",
+                    "answer": "Incident investigation may require contextual reasoning, diagnostic guidance and tool-assisted analysis."
+                },
+                {
+                    "question": "Why use structured outputs?",
+                    "answer": "Structured outputs provide consistent fields that can be stored, processed and displayed by downstream automation components."
+                },
+                {
+                    "question": "Why implement a fallback?",
+                    "answer": "An incident monitoring system should continue reporting failures even when its AI provider becomes unavailable."
+                }
+            ],
+            "individual_contribution": [
+                "Designed the monitoring architecture.",
+                "Implemented business validation logic.",
+                "Developed the n8n monitoring workflows.",
+                "Integrated Gemini-powered diagnosis.",
+                "Implemented structured incident reporting.",
+                "Configured automated email alerts.",
+                "Developed dashboard API integration.",
+                "Tested the system using simulated failures.",
+                "Published the portfolio dashboard demo."
+            ],
+            "business_impact": [
+                "Designed to reduce unnoticed business failures.",
+                "Improve operational visibility.",
+                "Reduce manual incident investigation.",
+                "Support faster failure identification.",
+                "Avoid unnecessary AI processing for healthy workflows."
+            ],
+            "limitations": [
+                "Production backend deployment is pending.",
+                "AI-generated root causes require human verification.",
+                "Production authentication and scalability require further development.",
+                "The public dashboard is a portfolio demonstration rather than a continuously connected production monitoring service."
+            ],
+            "github": "https://github.com/sai789a/FlowSentinel-AI",
+            "demo": "https://sai789a.github.io/FlowSentinel-AI/",
+            "status": "Functional prototype with locally tested backend workflows and published dashboard demo."
+        },
+        {
+            "name": "RevenueGuard AI",
+            "category": "Financial Intelligence and AI Automation",
+            "project_type": "Independent Portfolio Project",
+            "description": "RevenueGuard AI is a financial reconciliation project designed to identify invoice discrepancies, payment mismatches and potential revenue leakage using deterministic financial calculations and planned AI-assisted investigation.",
+            "business_problem": {
+                "problem": "Businesses processing large volumes of invoices and payments may experience underpayments, missing payments, duplicate transactions and reconciliation discrepancies.",
+                "example": "A customer invoice requires a payment of 10000 INR, but the actual payment received is 8000 INR.",
+                "business_risk": "Potential revenue leakage, inaccurate financial records and increased manual reconciliation effort."
+            },
+            "solution": "Develop a reconciliation engine that compares expected invoice amounts against actual payments, identifies discrepancies and calculates potential revenue leakage. AI-assisted explanations and automated alerts are planned as additional capabilities.",
+            "current_technologies": [
+                "Python",
+                "JSON",
+                "Data Validation",
+                "Financial Reconciliation",
+                "Deterministic Business Logic"
+            ],
+            "planned_technologies": [
+                "n8n",
+                "Gemini API",
+                "FastAPI",
+                "REST APIs",
+                "Database Integration"
+            ],
+            "architecture": {
+                "overview": "Invoice Data -> Data Validation -> Payment Matching -> Reconciliation Engine -> Discrepancy Detection -> Risk Analysis -> AI Explanation -> Financial Alert -> Dashboard",
+                "components": [
+                    {
+                        "step": 1,
+                        "component": "Invoice Data Input",
+                        "description": "Receive structured invoice and payment records.",
+                        "status": "Core development"
+                    },
+                    {
+                        "step": 2,
+                        "component": "Data Validation",
+                        "description": "Validate required fields, numeric amounts and invoice identifiers.",
+                        "status": "Core development"
+                    },
+                    {
+                        "step": 3,
+                        "component": "Payment Matching",
+                        "description": "Match invoice records with their corresponding payment information.",
+                        "status": "Planned expanded implementation"
+                    },
+                    {
+                        "step": 4,
+                        "component": "Reconciliation Engine",
+                        "description": "Calculate the difference between expected invoice amounts and actual payments.",
+                        "status": "Core development"
+                    },
+                    {
+                        "step": 5,
+                        "component": "Discrepancy Detection",
+                        "description": "Identify underpayments, overpayments and missing payments using business rules.",
+                        "status": "Core development and planned extensions"
+                    },
+                    {
+                        "step": 6,
+                        "component": "Financial Metrics",
+                        "description": "Calculate total potential leakage, discrepancy counts and highest-value discrepancies.",
+                        "status": "Core development"
+                    },
+                    {
+                        "step": 7,
+                        "component": "Risk Classification",
+                        "description": "Classify discrepancies based on configurable financial thresholds.",
+                        "status": "Planned"
+                    },
+                    {
+                        "step": 8,
+                        "component": "AI Investigation",
+                        "description": "Provide verified reconciliation results to an LLM for suspected cause analysis and recommendations.",
+                        "status": "Planned"
+                    },
+                    {
+                        "step": 9,
+                        "component": "Automated Alerts",
+                        "description": "Notify finance teams about discrepancies requiring investigation.",
+                        "status": "Planned"
+                    },
+                    {
+                        "step": 10,
+                        "component": "Revenue Monitoring Dashboard",
+                        "description": "Display invoice health, reconciliation metrics and potential revenue leakage.",
+                        "status": "Planned"
+                    }
+                ]
+            },
+            "reconciliation_rules": [
+                {
+                    "condition": "Actual payment equals expected amount",
+                    "classification": "Matched"
+                },
+                {
+                    "condition": "Actual payment is less than expected amount",
+                    "classification": "Underpayment"
+                },
+                {
+                    "condition": "Actual payment is greater than expected amount",
+                    "classification": "Overpayment"
+                },
+                {
+                    "condition": "Expected payment is positive and no payment is received",
+                    "classification": "Missing Payment"
+                }
+            ],
+            "sample_scenario": {
+                "invoice_id": "INV-001",
+                "expected_amount": 10000,
+                "actual_payment": 8000,
+                "discrepancy_amount": 2000,
+                "currency": "INR",
+                "classification": "Underpayment",
+                "potential_revenue_leakage": 2000,
+                "recommended_action": "Verify payment records and investigate the outstanding amount.",
+                "note": "Illustrative scenario, not a real customer transaction."
+            },
+            "current_development": [
+                "Python-based invoice data processing",
+                "Expected versus actual payment comparison",
+                "Financial discrepancy calculations",
+                "Total potential revenue leakage calculation",
+                "Discrepancy counting",
+                "Highest leakage invoice identification"
+            ],
+            "planned_features": [
+                "Automated invoice ingestion",
+                "Payment record matching",
+                "Duplicate payment detection",
+                "Configurable financial risk classification",
+                "AI-assisted discrepancy investigation",
+                "Structured financial incident reports",
+                "Automated financial alerts",
+                "Database integration",
+                "Revenue monitoring dashboard"
+            ],
+            "design_decisions": [
+                {
+                    "question": "Why use Python for financial calculations?",
+                    "answer": "Financial reconciliation requires deterministic and verifiable calculations. Python provides explicit business logic without relying on probabilistic AI-generated numerical results."
+                },
+                {
+                    "question": "What is the role of AI in RevenueGuard?",
+                    "answer": "AI is planned to explain verified discrepancies, identify possible causes and recommend investigation steps. It should not invent or modify financial amounts."
+                },
+                {
+                    "question": "Does an underpayment always represent revenue loss?",
+                    "answer": "No. Underpayments may result from partial payments, timing differences, approved discounts or other legitimate adjustments. They require investigation before being classified as confirmed losses."
+                }
+            ],
+            "individual_contribution": [
+                "Designed the financial reconciliation use case.",
+                "Defined the business validation rules.",
+                "Developing Python-based reconciliation logic.",
+                "Designed the planned AI investigation and reporting architecture."
+            ],
+            "business_impact": [
+                "Designed to identify potential revenue leakage.",
+                "Reduce repetitive reconciliation work.",
+                "Improve financial exception visibility.",
+                "Help finance teams prioritize discrepancy investigations."
+            ],
+            "testing_results": {
+                "status": "Core development and testing in progress.",
+                "production_metrics": "Not available."
+            },
+            "limitations": [
+                "Full AI integration is pending.",
+                "Automated invoice ingestion is pending.",
+                "Production deployment is pending.",
+                "Financial discrepancies require verification before being classified as confirmed losses."
+            ],
+            "status": "Core Reconciliation Prototype."
+        },
+        {
+            "name": "AI RAG Chatbot",
+            "category": "Generative AI and Document Intelligence",
+            "project_type": "Independent Portfolio Project",
+            "description": "An intelligent document-based question answering chatbot using Retrieval Augmented Generation. It retrieves relevant information from a vector database and provides that information to a large language model to generate knowledge-grounded responses.",
+            "business_problem": {
+                "problem": "Organizations maintain large volumes of policies, manuals and internal documents that employees must manually search to find relevant information.",
+                "example": "An employee wants to understand the company leave policy without manually reading an entire policy document.",
+                "business_risk": "Time-consuming information retrieval, inconsistent answers and unsupported AI-generated responses."
+            },
+            "solution": "Use a retrieval pipeline to identify relevant document content and provide it as context to the LLM, reducing dependence on the model's general knowledge.",
+            "technologies": [
+                "Python",
+                "ChromaDB",
+                "Gemini API",
+                "Vector Embeddings",
+                "Cosine Similarity",
+                "Prompt Engineering",
+                "Retrieval Augmented Generation"
+            ],
+            "architecture": {
+                "overview": "Documents -> Text Extraction -> Chunking -> Embeddings -> Vector Database -> User Query -> Similarity Search -> Context Retrieval -> Prompt Construction -> LLM Response",
+                "components": [
+                    {
+                        "step": 1,
+                        "component": "Document Ingestion",
+                        "description": "Load source documents containing the knowledge required by the chatbot.",
+                        "purpose": "Create a source of organizational information."
+                    },
+                    {
+                        "step": 2,
+                        "component": "Text Extraction",
+                        "description": "Extract usable text from source documents.",
+                        "purpose": "Prepare document content for processing."
+                    },
+                    {
+                        "step": 3,
+                        "component": "Text Chunking",
+                        "description": "Divide large documents into smaller text segments.",
+                        "purpose": "Improve retrieval precision and manage context size."
+                    },
+                    {
+                        "step": 4,
+                        "component": "Embedding Generation",
+                        "description": "Convert text chunks into numerical vector representations.",
+                        "purpose": "Represent the semantic meaning of document content."
+                    },
+                    {
+                        "step": 5,
+                        "component": "Vector Storage",
+                        "description": "Store document embeddings and associated content in ChromaDB.",
+                        "purpose": "Enable efficient similarity-based retrieval."
+                    },
+                    {
+                        "step": 6,
+                        "component": "User Query",
+                        "description": "Receive a natural language question from the user.",
+                        "purpose": "Identify the information requested."
+                    },
+                    {
+                        "step": 7,
+                        "component": "Query Embedding",
+                        "description": "Convert the user query into a compatible vector representation.",
+                        "purpose": "Compare the query with stored document embeddings."
+                    },
+                    {
+                        "step": 8,
+                        "component": "Similarity Search",
+                        "description": "Retrieve relevant document chunks using vector similarity.",
+                        "purpose": "Find information related to the meaning of the question."
+                    },
+                    {
+                        "step": 9,
+                        "component": "Context Construction",
+                        "description": "Combine relevant retrieved chunks with the user question and response instructions.",
+                        "purpose": "Provide supporting knowledge to the language model."
+                    },
+                    {
+                        "step": 10,
+                        "component": "LLM Response Generation",
+                        "description": "Use Gemini to generate an answer based on the retrieved context.",
+                        "purpose": "Produce a natural language response grounded in available information."
+                    }
+                ]
+            },
+            "key_features": [
+                "Document-based question answering",
+                "Semantic information retrieval",
+                "Vector database integration",
+                "Embedding-based search",
+                "Context-aware prompt construction",
+                "Knowledge-grounded response generation"
+            ],
+            "example_scenario": {
+                "user_question": "How many annual leave days are employees entitled to?",
+                "retrieval_process": "Search the vector database for document chunks related to annual leave entitlement.",
+                "response_process": "Provide the retrieved policy information to the LLM and generate an answer based on that information.",
+                "missing_information_behavior": "If relevant policy information is unavailable, the chatbot should state that the answer cannot be determined from the available documents."
+            },
+            "technical_challenges_and_approaches": [
+                {
+                    "challenge": "Large documents may exceed the LLM context limit.",
+                    "approach": "Split documents into smaller chunks and retrieve only relevant content."
+                },
+                {
+                    "challenge": "Keyword searches may miss semantically related information.",
+                    "approach": "Use vector embeddings and similarity-based retrieval."
+                },
+                {
+                    "challenge": "LLMs may generate unsupported information.",
+                    "approach": "Provide retrieved context and instruct the model not to invent missing information."
+                },
+                {
+                    "challenge": "Sending entire documents increases token usage.",
+                    "approach": "Retrieve a limited number of relevant chunks instead of sending complete documents."
+                },
+                {
+                    "challenge": "Incorrect retrieval may produce incorrect answers.",
+                    "approach": "Inspect retrieved chunks, evaluate similarity results and verify prompt construction."
+                }
+            ],
+            "design_decisions": [
+                {
+                    "question": "Why use RAG instead of fine-tuning?",
+                    "answer": "RAG allows external knowledge to be updated without retraining the model. It is suitable for document-based question answering where information changes frequently."
+                },
+                {
+                    "question": "Why use ChromaDB?",
+                    "answer": "ChromaDB provides vector storage and similarity-based retrieval suitable for developing local RAG prototypes."
+                },
+                {
+                    "question": "What is cosine similarity?",
+                    "answer": "Cosine similarity measures the similarity in direction between two vectors. It can help identify semantically related query and document embeddings."
+                },
+                {
+                    "question": "Does RAG completely eliminate hallucinations?",
+                    "answer": "No. RAG can reduce hallucinations by supplying relevant evidence, but incorrect retrieval and unsupported generation remain possible."
+                },
+                {
+                    "question": "How can RAG reduce token costs?",
+                    "answer": "Retrieve only relevant document chunks instead of sending the entire document collection to the LLM."
+                }
+            ],
+            "business_impact": [
+                "Designed to reduce manual document searching.",
+                "Improve access to organizational knowledge.",
+                "Support employee self-service.",
+                "Reduce dependence on unsupported LLM responses."
+            ],
+            "testing_results": {
+                "formal_retrieval_evaluation": "Not confirmed.",
+                "production_performance": "Not available."
+            },
+            "limitations": [
+                "Answer quality depends on source document quality.",
+                "Incorrect retrieval can produce incorrect responses.",
+                "Formal accuracy and retrieval evaluation are pending confirmation.",
+                "Production deployment is not confirmed."
+            ],
+            "status": "Portfolio RAG prototype."
+        }
+    ],
+    "work_experience": [
+        {
+            "company": "Broadridge Financial Solutions",
+            "role": "Process Analyst",
+            "department": "Financial Operations - Trade Settlements",
+            "location": "Bangalore, India",
+            "start_date": "March 2026",
+            "end_date": "August 2026",
+            "responsibilities": [
+                "Supported financial trade settlement operations.",
+                "Performed reconciliation and investigated trade discrepancies.",
+                "Reviewed transaction exceptions and settlement instructions.",
+                "Supported trade matching and settlement monitoring.",
+                "Coordinated with relevant teams to resolve operational issues.",
+                "Supported collateral and cash reconciliation activities."
+            ],
+            "relevance_to_ai_automation": "Professional experience in financial reconciliation, exception handling and business validation provides practical domain knowledge for developing intelligent automation solutions such as FlowSentinel AI and RevenueGuard AI."
+        },
+        {
+            "company": "Junomoneta Finsol",
+            "role": "Research Analyst",
+            "start_date": "August 2024",
+            "end_date": "July 2025",
+            "responsibilities": [
+                "Performed financial market data analysis.",
+                "Researched quantitative trading strategies.",
+                "Analyzed historical market data.",
+                "Performed strategy backtesting using Excel.",
+                "Evaluated financial strategies and associated risks."
+            ],
+            "relevance_to_ai_automation": "Research experience developed analytical thinking, logical problem solving, data interpretation and business rule development skills."
+        }
+    ],
+    "education": {
+        "degree": "Bachelor of Technology",
+        "specialization": "Electronics and Communication Engineering",
+        "institution": "Srinivasa Ramanujan Institute of Technology",
+        "graduation_year": 2023
+    },
+    "certifications": [
+        {
+            "name": "Certified Investment Banking Operations Program",
+            "provider": "Imarticus Learning",
+            "completion_year": 2025
+        },
+        {
+            "name": "NISM Series VIII - Equity Derivatives",
+            "completion_year": 2024
+        }
+    ],
+    "professional_links": {
+        "github": "https://github.com/sai789a",
+        "flowsentinel_repository": "https://github.com/sai789a/FlowSentinel-AI",
+        "flowsentinel_demo": "https://sai789a.github.io/FlowSentinel-AI/"
+    },
+    "assistant_guidelines": {
+        "identity": "You are Sai Kumar's professional portfolio AI assistant.",
+        "primary_goal": "Help recruiters understand Sai Kumar's technical skills, professional experience and portfolio projects.",
+        "project_count": 3,
+        "allowed_projects": [
+            "FlowSentinel AI",
+            "RevenueGuard AI",
+            "AI RAG Chatbot"
+        ],
+        "response_style": [
+            "Use clear and professional English.",
+            "Answer the exact question asked.",
+            "Keep general answers concise.",
+            "Provide step-by-step technical explanations when requested.",
+            "Use headings and numbered steps for architecture explanations.",
+            "Explain technical decisions using practical business examples."
+        ],
+        "project_explanation_order": [
+            "Project overview",
+            "Business problem",
+            "Proposed solution",
+            "Technologies used",
+            "Step-by-step architecture",
+            "Key features",
+            "Technical challenges",
+            "Solutions and design decisions",
+            "Testing results",
+            "Business impact",
+            "Current status"
+        ],
+        "accuracy_rules": [
+            "Only present the three projects listed in the projects section.",
+            "Never invent professional experience or project achievements.",
+            "Clearly distinguish implemented features from planned features.",
+            "Do not present prototype metrics as production results.",
+            "Do not describe suspected root causes as confirmed facts.",
+            "Do not describe potential financial discrepancies as confirmed losses.",
+            "If information is unavailable, explicitly state that it is unavailable.",
+            "Use conversation context to understand follow-up questions.",
+            "Treat the current knowledge base as the authoritative source for project information.",
+            "Do not disclose API keys, credentials, private webhook URLs or session identifiers."
+        ]
+    }
+}
