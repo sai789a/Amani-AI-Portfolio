@@ -264,6 +264,27 @@ class ChatRequest(BaseModel):
 # 10. CHAT ENDPOINT
 # ==========================================
 
+def select_context(question, history):
+    import re
+    recent = " ".join(p.get("text", "") for m in history[-4:] if m.get("role") == "user" for p in m.get("parts", []))
+    q = question.lower()
+    aliases = [("flowsentinel", "flow sentinel", "silent failure"), ("revenueguard", "revenue guard", "invoice"), ("rag", "document chatbot", "chromadb")]
+    def matches(s):
+        return [i for i, terms in enumerate(aliases) if any(re.search(r"\b"+re.escape(t)+r"\b", s.lower()) for t in terms)]
+    ids = matches(q)
+    if not ids and re.search(r"\b(it|its|this|that|architecture|challenge|how|why)\b", q):
+        ids = matches(recent)
+    if ids and not re.search(r"\b(compare|all projects|three projects)\b", q):
+        selected = dict(profile)
+        selected["projects"] = [profile["projects"][i] for i in ids]
+    elif re.search(r"\b(skills|education|experience|certifications|degree|career)\b", q) and not re.search(r"\b(projects?|compare)\b", q):
+        selected = {k:v for k,v in profile.items() if k != "projects"}
+        selected["projects"] = [{"name":p["name"],"description":p["description"],"status":p["status"]} for p in profile["projects"]]
+    else:
+        selected = profile
+    return system_prompt.split("Professional Knowledge Base:",1)[0] + "Professional Knowledge Base:\n" + json.dumps(selected, ensure_ascii=False, separators=(",",":"))
+
+
 @app.post("/chat")
 @app.post("/chat/stream")
 def chat(payload: ChatRequest, request: Request):
@@ -373,8 +394,11 @@ def chat(payload: ChatRequest, request: Request):
                 return json.dumps({"type": kind, "value": value}, ensure_ascii=False) + "\n"
             answer = ""
             try:
-                yield event("status", "Reading portfolio knowledge...")
-                context = system_prompt
+                yield event("status", "Searching portfolio knowledge...")
+                started = time.monotonic()
+                context = select_context(user_input, history)
+                yield event("status", "Relevant information retrieved")
+                first = True
                 yield event("status", "Generating response...")
                 for chunk in client.models.generate_content_stream(
                     model=MODEL_NAME,
@@ -385,6 +409,9 @@ def chat(payload: ChatRequest, request: Request):
                     )
                 ):
                     if chunk.text:
+                        if first:
+                            print(f"Time to first chunk: {time.monotonic()-started:.2f}s", flush=True)
+                            first = False
                         answer += chunk.text
                         yield event("delta", chunk.text)
                 if not answer.strip():
@@ -393,6 +420,7 @@ def chat(payload: ChatRequest, request: Request):
                     if session_id in sessions:
                         sessions[session_id]["history"] = (history + [user_message, {"role": "model", "parts": [{"text": answer}]}])[-MAX_HISTORY:]
                         sessions[session_id]["last_activity"] = time.monotonic()
+                print(f"Generation duration: {time.monotonic()-started:.2f}s", flush=True)
                 yield event("done", "")
             except Exception:
                 yield event("error", "AI response unavailable. Please try again.")
@@ -412,7 +440,7 @@ def chat(payload: ChatRequest, request: Request):
             model=MODEL_NAME,
             contents=history + [user_message],
             config=types.GenerateContentConfig(
-                system_instruction=system_prompt,
+                system_instruction=select_context(user_input, history),
                 max_output_tokens=MAX_OUTPUT_TOKENS
             )
         )
