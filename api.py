@@ -11,6 +11,7 @@ from google import genai
 from google.genai import types
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
 
 
@@ -264,6 +265,7 @@ class ChatRequest(BaseModel):
 # ==========================================
 
 @app.post("/chat")
+@app.post("/chat/stream")
 def chat(payload: ChatRequest, request: Request):
 
     session_id = payload.session_id
@@ -364,6 +366,41 @@ def chat(payload: ChatRequest, request: Request):
         ]
     }
 
+
+    if request.url.path.endswith("/stream"):
+        def events():
+            def event(kind, value):
+                return json.dumps({"type": kind, "value": value}, ensure_ascii=False) + "\n"
+            answer = ""
+            try:
+                yield event("status", "Reading portfolio knowledge...")
+                context = system_prompt
+                yield event("status", "Generating response...")
+                for chunk in client.models.generate_content_stream(
+                    model=MODEL_NAME,
+                    contents=history + [user_message],
+                    config=types.GenerateContentConfig(
+                        system_instruction=context,
+                        max_output_tokens=MAX_OUTPUT_TOKENS
+                    )
+                ):
+                    if chunk.text:
+                        answer += chunk.text
+                        yield event("delta", chunk.text)
+                if not answer.strip():
+                    raise ValueError("Empty response")
+                with state_lock:
+                    if session_id in sessions:
+                        sessions[session_id]["history"] = (history + [user_message, {"role": "model", "parts": [{"text": answer}]}])[-MAX_HISTORY:]
+                        sessions[session_id]["last_activity"] = time.monotonic()
+                yield event("done", "")
+            except Exception:
+                yield event("error", "AI response unavailable. Please try again.")
+            finally:
+                with state_lock:
+                    if session_id in sessions:
+                        sessions[session_id]["busy"] = False
+        return StreamingResponse(events(), media_type="application/x-ndjson", headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
 
     # ======================================
     # 12. GENERATE GEMINI RESPONSE
